@@ -6,18 +6,18 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
 
       - if: ${{ github.event_name == 'release' && secrets.PYPI_PASSWORD != '' }}
         name: Publish Release to PyPi
-        uses: dciborow/pyaction@0.0.28
+        uses: dciborow/pyaction@0515b3da0f63e1dce2a868fdfc753e9c0d190a8c # 0.0.28
         with:
           pypi_publish: true
           pypi_password: ${{ secrets.PYPI_PASSWORD }}
 
       - if: ${{ github.event_name == 'push' && secrets.PYPI_PASSWORD != '' }}
         name: Publish RC to PyPi
-        uses: dciborow/pyaction@0.0.28
+        uses: dciborow/pyaction@0515b3da0f63e1dce2a868fdfc753e9c0d190a8c # 0.0.28
         with:
           pypi_publish: true
           pypi_password: ${{ secrets.PYPI_PASSWORD }}
@@ -25,7 +25,7 @@ jobs:
 
       - if: ${{ github.event_name == 'pull_request' && secrets.TEST_PYPI_PASSWORD != '' }}
         name: Publish Snapshot to TestPyPi
-        uses: dciborow/pyaction@0.0.28
+        uses: dciborow/pyaction@0515b3da0f63e1dce2a868fdfc753e9c0d190a8c # 0.0.28
         with:
           pypi_publish: true
           pypi_password: ${{ secrets.TEST_PYPI_PASSWORD  }}

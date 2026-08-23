@@ -5,8 +5,8 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2 # important!
-      - uses: euphoricsystems/action-sync-template-repository@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
+      - uses: euphoricsystems/action-sync-template-repository@1d6988701a0c6a14872e5c2b085ddbd6e63d3fa6 # v2.5.1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           dry-run: true
